@@ -17,6 +17,17 @@ interface ProductsPageProps {
     onOpenQuote: () => void;
 }
 
+interface Specification {
+    size: string;
+    microns: string;
+    loadCapacity: string;
+}
+
+interface SpecificationGroup {
+    title: string;
+    items: Specification[];
+}
+
 interface Product {
     id: number;
     name: string;
@@ -24,99 +35,10 @@ interface Product {
     collection: string;
     description: string;
     image: string;
-    category: 'Packaging' | 'Flooring';
-    sizes?: string[];
+    category: 'Packaging';
+    sizes: string[];
+    specification: SpecificationGroup;
 }
-
-const products: Product[] = [
-    {
-        id: 1,
-        name: 'Grocery Bag',
-        price: 150,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Svaas Bio Industries LLP offers eco-friendly Grocery Bags made from sustainable, biodegradable materials. Designed for strength, durability, and convenience, these bags are ideal for carrying groceries, fruits, vegetables, and daily essentials while supporting a cleaner and greener environment.',
-        category: 'Packaging',
-        image: '/images/svaas-grocery-bag.png',
-        sizes: [
-            '10x12 Per KG',
-            '8x10 Per KG',
-            '10x15 Per KG',
-            '11x17 Per KG',
-            '13x20 Per KG',
-            '16x25 Per KG',
-        ],
-    },
-    {
-        id: 2,
-        name: 'Carry Bag (T-Shirt Bag)',
-        price: 150,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Svaas Bio Industries LLP offers eco-friendly Carry Bags (T-Shirt Bags) made from sustainable, biodegradable materials. Designed for convenience, durability, and everyday use, these bags are ideal for shopping, retail packaging, and carrying essentials while promoting a greener environment.',
-        category: 'Packaging',
-        image: '/images/svaas-carry-bag.png',
-        sizes: [
-            '9x13 Per KG',
-            '10x14 Per KG',
-            '13x16 Per KG',
-            '16x20 Per KG',
-            '16x25 Per KG',
-            '20x24 Per KG',
-            '24x30 Per KG',
-        ],
-    },
-    {
-        id: 3,
-        name: 'Sandstone Terrazzo Flex Vinyl Sheet',
-        price: 52,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'A seamless flexible vinyl sheet flooring inspired by modern Venetian terrazzo, embedded with fine stone speckles for hygienic, low-maintenance healthcare and hospitality spaces.',
-        category: 'Flooring',
-        image: '/images/svaas-sandstone-terrazzo-vinyl.png',
-    },
-    {
-        id: 4,
-        name: 'Charcoal Basalt Matte LVT',
-        price: 79,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Deep charcoal basalt stone texture engineered for intense commercial foot traffic, featuring an IXPE acoustic underlayment and stain-resistant matte topcoat.',
-        category: 'Flooring',
-        image: '/images/svaas-charcoal-basalt-lvt.png',
-    },
-    {
-        id: 5,
-        name: 'Honey Natural Grain Oak Plank',
-        price: 58,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Warm honey-toned oak vinyl planks featuring embossed-in-register wood grain that offers organic warmth and slip-resistant comfort underfoot for homes and boutique hotels.',
-        category: 'Flooring',
-        image: '/images/svaas-honey-oak-plank.png',
-    },
-    {
-        id: 6,
-        name: 'Calacatta Gold Waterproof SPC Tile',
-        price: 89,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Highlighting subtle warm metallic bronze and gold veining, this 100% waterproof SPC tile combines opulent marble aesthetic with commercial-grade scratch resistance.',
-        category: 'Flooring',
-        image: '/images/svaas-calacatta-gold-spc.png',
-    },
-    {
-        id: 7,
-        name: 'Raw Industrial Concrete Vinyl Tile',
-        price: 62,
-        collection: 'SVAAS BIO INDUSTRIES LLP',
-        description:
-            'Delivering a smooth troweled concrete aesthetic with a durable 20-mil wear layer, these large-format vinyl tiles bring refined urban minimalism to modern retail and office interiors.',
-        category: 'Flooring',
-        image: '/images/svaas-raw-industrial-concrete.png',
-    },
-];
 
 interface EnquiryForm {
     name: string;
@@ -127,6 +49,150 @@ interface EnquiryForm {
     requirements: string;
     consent: boolean;
 }
+
+const products: Product[] = [
+    {
+        id: 1,
+        name: 'Carry Bag (T-Shirt / W-Cut)',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly W-Cut T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
+        category: 'Packaging',
+        image: '/images/svaas-carry-bag.png',
+        sizes: [
+            '8x10 Inch',
+            '10x12 Inch',
+            '11x14 Inch',
+            '13x16 Inch',
+            '16x20 Inch',
+            '17x23 Inch',
+            '20x24 Inch',
+            '24x30 Inch',
+        ],
+        specification: {
+            title: 'W-CUT SHAPE CARRY BAGS',
+            items: [
+                { size: '8x10', microns: '40', loadCapacity: '500 Gms' },
+                { size: '10x12', microns: '40', loadCapacity: '1 Kg' },
+                { size: '11x14', microns: '40', loadCapacity: '2 Kg' },
+                { size: '13x16', microns: '40', loadCapacity: '3 Kg' },
+                { size: '16x20', microns: '50', loadCapacity: '5 Kg' },
+                { size: '17x23', microns: '50', loadCapacity: '7 Kg' },
+                { size: '20x24', microns: '50', loadCapacity: '10 Kg' },
+                { size: '24x30', microns: '50', loadCapacity: '15 Kg' },
+            ],
+        },
+    },
+    {
+        id: 2,
+        name: 'Carry Bag (D-Cut Shape)',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly D-Cut Shape Carry Bags designed for retail shopping, packaging and everyday carrying needs. Available in multiple sizes, micron thicknesses and load capacities.',
+        category: 'Packaging',
+        image: '/images/svaas-d-cut-carry-bag.png',
+        sizes: [
+            '9x13 Inch',
+            '10x15 Inch',
+            '12x16 Inch',
+            '12x18 Inch',
+            '16x20 Inch',
+            '18x24 Inch',
+        ],
+        specification: {
+            title: 'D-CUT SHAPE CARRY BAGS',
+            items: [
+                { size: '9x13', microns: '40', loadCapacity: '1 Kg' },
+                { size: '10x15', microns: '40', loadCapacity: '2 Kg' },
+                { size: '12x16', microns: '40', loadCapacity: '3 Kg' },
+                { size: '12x18', microns: '40', loadCapacity: '5 Kg' },
+                { size: '16x20', microns: '50', loadCapacity: '5 Kg' },
+                { size: '18x24', microns: '50', loadCapacity: '7 Kg' },
+            ],
+        },
+    },
+    {
+        id: 3,
+        name: 'Pouches',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly packaging pouches available in multiple sizes and thicknesses, suitable for packaging and everyday product requirements.',
+        category: 'Packaging',
+        image: '/images/svaas-pouches.png',
+        sizes: [
+            '5x7 Inch',
+            '5x8 Inch',
+            '6x9 Inch',
+            '7x10 Inch',
+        ],
+        specification: {
+            title: 'POUCHES',
+            items: [
+                { size: '5x7', microns: '60', loadCapacity: '150 Gms' },
+                { size: '5x8', microns: '60', loadCapacity: '200 Gms' },
+                { size: '6x9', microns: '60', loadCapacity: '250 Gms' },
+                { size: '7x10', microns: '60', loadCapacity: '300 Gms' },
+            ],
+        },
+    },
+    {
+        id: 4,
+        name: 'Grocery Bags',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly Grocery Bags made from sustainable materials. Designed for strength and convenience, with multiple sizes and load capacities for groceries, fruits, vegetables and daily essentials.',
+        category: 'Packaging',
+        image: '/images/svaas-grocery-bag.png',
+        sizes: [
+            '8x10 Inch',
+            '10x12 Inch',
+            '10x15 Inch',
+            '11x17 Inch',
+            '13x20 Inch',
+            '16x25 Inch',
+        ],
+        specification: {
+            title: 'GROCERY BAGS',
+            items: [
+                { size: '8x10', microns: '40', loadCapacity: '500 Gms' },
+                { size: '10x12', microns: '40', loadCapacity: '1 Kg' },
+                { size: '10x15', microns: '40', loadCapacity: '2 Kg' },
+                { size: '11x17', microns: '45', loadCapacity: '3 Kg' },
+                { size: '13x20', microns: '50', loadCapacity: '5 Kg' },
+                { size: '16x25', microns: '55', loadCapacity: '10 Kg' },
+            ],
+        },
+    },
+    {
+        id: 5,
+        name: 'Garbage Bags',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Durable garbage bags available in different sizes and micron thicknesses for waste collection and disposal in homes, offices and commercial spaces.',
+        category: 'Packaging',
+        image: '/images/svaas-garbage-bags.png',
+        sizes: [
+            '17x19 Inch',
+            '19x21 Inch',
+            '29x39 Inch',
+            '30x50 Inch',
+        ],
+        specification: {
+            title: 'GARBAGE BAGS',
+            items: [
+                { size: '17x19', microns: '40', loadCapacity: '1 Kg' },
+                { size: '19x21', microns: '40', loadCapacity: '3 Kg' },
+                { size: '29x39', microns: '45', loadCapacity: '8 Kg' },
+                { size: '30x50', microns: '55', loadCapacity: '12 Kg' },
+            ],
+        },
+    },
+];
 
 function ProductsPage({ onOpenQuote }: ProductsPageProps) {
     const [search, setSearch] = useState('');
@@ -160,8 +226,7 @@ function ProductsPage({ onOpenQuote }: ProductsPageProps) {
         );
     }, [search]);
 
-    const formatPrice = (price: number) =>
-        `₹${price.toFixed(2)}`;
+    const formatPrice = (price: number) => `₹${price.toFixed(2)}`;
 
     const totalPrice = selectedProduct
         ? selectedProduct.price * quantity
@@ -175,10 +240,7 @@ function ProductsPage({ onOpenQuote }: ProductsPageProps) {
 
     const openProduct = (product: Product) => {
         setSelectedProduct(product);
-
-        // Safely get the first size if the product has sizes.
-        setSelectedSize(product.sizes?.[0] ?? '');
-
+        setSelectedSize(product.sizes[0] ?? '');
         setQuantity(1);
         setCartMessage('');
 
@@ -205,7 +267,6 @@ function ProductsPage({ onOpenQuote }: ProductsPageProps) {
         if (!selectedProduct) return;
 
         setCartCount((previous) => previous + quantity);
-
         setCartMessage(
             `${selectedProduct.name} added to your local cart. Cart quantity: ${cartCount + quantity}.`
         );
@@ -215,7 +276,7 @@ function ProductsPage({ onOpenQuote }: ProductsPageProps) {
         if (!selectedProduct) return;
 
         setCartMessage(
-            'Your product is ready. Online checkout is not connected yet. Please contact our team to complete your purchase.'
+            'Online checkout is not connected yet. Please contact our team to complete your purchase.'
         );
     };
 
@@ -239,7 +300,7 @@ function ProductsPage({ onOpenQuote }: ProductsPageProps) {
 Product: ${selectedProduct.name}
 Category: ${selectedProduct.category}
 Price: ${formatPrice(selectedProduct.price)}
-Size: ${selectedSize || 'Not applicable'}
+Size: ${selectedSize}
 Quantity: ${enquiry.quantity}
 
 Customer Name: ${enquiry.name}
@@ -259,30 +320,19 @@ ${enquiry.requirements}
 
     return (
         <div className="min-h-screen bg-[#fafaf7] text-[#19382c]">
-
             {selectedProduct ? (
                 <>
                     {/* Product Breadcrumb */}
                     <div className="mx-auto max-w-[1440px] px-5 pt-7 sm:px-10 lg:px-16">
                         <div className="flex flex-wrap items-center gap-2 text-sm text-[#7b837d]">
-                            <button
-                                onClick={closeProduct}
-                                className="hover:text-[#17623f]"
-                            >
+                            <button onClick={closeProduct} className="hover:text-[#17623f]">
                                 Home
                             </button>
-
                             <ChevronRight size={15} />
-
-                            <button
-                                onClick={closeProduct}
-                                className="hover:text-[#17623f]"
-                            >
+                            <button onClick={closeProduct} className="hover:text-[#17623f]">
                                 Products
                             </button>
-
                             <ChevronRight size={15} />
-
                             <span className="font-medium text-[#19382c]">
                                 {selectedProduct.name}
                             </span>
@@ -291,7 +341,6 @@ ${enquiry.requirements}
 
                     {/* Product Details */}
                     <section className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-
                         <button
                             onClick={closeProduct}
                             className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#17623f] hover:text-[#10482e]"
@@ -301,8 +350,6 @@ ${enquiry.requirements}
                         </button>
 
                         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-
-                            {/* Product Image */}
                             <div className="flex min-h-[350px] items-center justify-center overflow-hidden rounded-xl bg-[#f0f1ec] p-6 sm:min-h-[520px]">
                                 <img
                                     src={selectedProduct.image}
@@ -311,9 +358,7 @@ ${enquiry.requirements}
                                 />
                             </div>
 
-                            {/* Product Information */}
                             <div className="flex flex-col justify-center">
-
                                 <p className="mb-4 text-xs font-semibold tracking-[1.5px] text-[#8b9a8e]">
                                     {selectedProduct.collection}
                                 </p>
@@ -334,47 +379,24 @@ ${enquiry.requirements}
                                     {selectedProduct.description}
                                 </p>
 
-                                {/* Packaging Size Selection */}
-                                {selectedProduct.category === 'Packaging' &&
-                                    (selectedProduct.sizes ?? []).length > 0 && (
-                                        <div className="mt-8">
-                                            <label className="mb-3 block text-sm font-semibold">
-                                                Size
-                                            </label>
+                                {/* Size Selection */}
+                                <div className="mt-8">
+                                    <label className="mb-3 block text-sm font-semibold">
+                                        Select Size
+                                    </label>
 
-                                            <select
-                                                value={selectedSize}
-                                                onChange={(event) =>
-                                                    setSelectedSize(event.target.value)
-                                                }
-                                                className="h-12 w-full rounded border border-[#dfe5dc] bg-white px-4 text-sm outline-none focus:border-[#17623f]"
-                                            >
-                                                {(selectedProduct.sizes ?? []).map(
-                                                    (size) => (
-                                                        <option
-                                                            key={size}
-                                                            value={size}
-                                                        >
-                                                            {size}
-                                                        </option>
-                                                    )
-                                                )}
-                                            </select>
-                                        </div>
-                                    )}
-
-                                {/* Flooring Product Information */}
-                                {selectedProduct.category === 'Flooring' && (
-                                    <div className="mt-8 rounded-lg bg-[#f0f5ef] p-4">
-                                        <p className="text-sm font-semibold text-[#19382c]">
-                                            {selectedProduct.name}
-                                        </p>
-
-                                        <p className="mt-1 text-xs leading-6 text-[#68756c]">
-                                            Contact our team for product specifications and quantity requirements.
-                                        </p>
-                                    </div>
-                                )}
+                                    <select
+                                        value={selectedSize}
+                                        onChange={(event) => setSelectedSize(event.target.value)}
+                                        className="h-12 w-full rounded border border-[#dfe5dc] bg-white px-4 text-sm outline-none focus:border-[#17623f]"
+                                    >
+                                        {selectedProduct.sizes.map((size) => (
+                                            <option key={size} value={size}>
+                                                {size}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
 
                                 {/* Quantity */}
                                 <div className="mt-8">
@@ -423,18 +445,14 @@ ${enquiry.requirements}
 
                                 {/* Total */}
                                 <div className="mt-7 flex items-center justify-between border-t border-[#e3e8e0] pt-5">
-                                    <span className="text-base font-semibold">
-                                        Total
-                                    </span>
-
+                                    <span className="text-base font-semibold">Total</span>
                                     <span className="text-2xl font-semibold text-[#17623f]">
                                         {formatPrice(totalPrice)}
                                     </span>
                                 </div>
 
-                                {/* Cart and Buy Buttons */}
+                                {/* Cart Buttons */}
                                 <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-
                                     <button
                                         onClick={addToCart}
                                         className="inline-flex items-center justify-center gap-2 rounded bg-[#17623f] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#10482e]"
@@ -450,10 +468,8 @@ ${enquiry.requirements}
                                         Buy Now
                                         <ArrowUpRight size={17} />
                                     </button>
-
                                 </div>
 
-                                {/* Cart Feedback */}
                                 {cartMessage && (
                                     <div className="mt-5 rounded-lg border border-[#dce8df] bg-[#f0f5ef] p-4 text-sm leading-6 text-[#17623f]">
                                         {cartMessage}
@@ -465,15 +481,12 @@ ${enquiry.requirements}
                                     Cart items: {cartCount}
                                 </div>
 
-                                {/* Enquire Button */}
                                 <button
-                                    onClick={() => {
-                                        document
-                                            .getElementById('product-enquiry')
-                                            ?.scrollIntoView({
-                                                behavior: 'smooth',
-                                            });
-                                    }}
+                                    onClick={() =>
+                                        document.getElementById('product-enquiry')?.scrollIntoView({
+                                            behavior: 'smooth',
+                                        })
+                                    }
                                     className="mt-6 flex w-full items-center justify-center gap-2 rounded border border-[#dfe5dc] py-4 text-sm font-semibold text-[#17623f] transition hover:bg-[#edf3ed]"
                                 >
                                     Enquire Now
@@ -481,13 +494,60 @@ ${enquiry.requirements}
                                 </button>
 
                                 <p className="mt-5 text-center text-xs text-[#8b9a8e]">
-                                    Secure checkout through the connected store
+                                    Online checkout is not connected yet. Contact us for orders and pricing.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Selected Product Specifications */}
+                    <section className="bg-white px-5 py-16 sm:px-10 lg:px-16">
+                        <div className="mx-auto max-w-[1000px]">
+                            <div className="mb-10 text-center">
+                                <p className="text-xs font-semibold uppercase tracking-[2px] text-[#17623f]">
+                                    Product Details
                                 </p>
 
-                                <p className="mt-3 text-center text-xs leading-6 text-[#8b9a8e]">
-                                    Packaging enquiries are separate from this flooring catalogue.
-                                </p>
+                                <h2 className="mt-3 text-3xl font-semibold text-[#19382c] sm:text-4xl">
+                                    {selectedProduct.specification.title}
+                                </h2>
 
+                                <p className="mt-4 text-sm leading-7 text-[#68756c]">
+                                    Available sizes, micron thickness and load capacities.
+                                </p>
+                            </div>
+
+                            <div className="overflow-hidden rounded-xl border border-[#dfe8df] bg-white shadow-sm">
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-left text-sm">
+                                        <thead className="bg-[#153e2d] text-white">
+                                            <tr>
+                                                <th className="px-5 py-4 font-semibold">Sizes (Inch)</th>
+                                                <th className="px-5 py-4 font-semibold">Microns</th>
+                                                <th className="px-5 py-4 font-semibold">Load Capacity</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {selectedProduct.specification.items.map((item, index) => (
+                                                <tr
+                                                    key={`${item.size}-${index}`}
+                                                    className="border-t border-[#edf0eb] hover:bg-[#f7faf6]"
+                                                >
+                                                    <td className="px-5 py-4 font-medium text-[#19382c]">
+                                                        {item.size}
+                                                    </td>
+                                                    <td className="px-5 py-4 text-[#68756c]">
+                                                        {item.microns}
+                                                    </td>
+                                                    <td className="px-5 py-4 text-[#68756c]">
+                                                        {item.loadCapacity}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -505,17 +565,11 @@ ${enquiry.requirements}
 
                             <p className="mt-4 text-sm leading-8 text-[#68756c]">
                                 Contact us at{' '}
-                                <a
-                                    href="tel:+917569929196"
-                                    className="font-semibold text-[#17623f]"
-                                >
+                                <a href="tel:+917569929196" className="font-semibold text-[#17623f]">
                                     +91 75699 29196
                                 </a>
                                 {' '}or{' '}
-                                <a
-                                    href="tel:+919791013648"
-                                    className="font-semibold text-[#17623f]"
-                                >
+                                <a href="tel:+919791013648" className="font-semibold text-[#17623f]">
                                     +91 97910 13648
                                 </a>
                             </p>
@@ -560,17 +614,16 @@ ${enquiry.requirements}
                             className="rounded-xl border border-[#e3e8e0] bg-white p-6 shadow-sm sm:p-10"
                         >
                             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-
                                 <label className="text-sm font-semibold">
                                     Your name *
                                     <input
                                         required
                                         value={enquiry.name}
                                         onChange={(event) =>
-                                            setEnquiry({
-                                                ...enquiry,
+                                            setEnquiry((previous) => ({
+                                                ...previous,
                                                 name: event.target.value,
-                                            })
+                                            }))
                                         }
                                         placeholder="Your full name"
                                         className="mt-2 h-12 w-full rounded border border-[#dfe5dc] px-4 font-normal outline-none focus:border-[#17623f]"
@@ -582,10 +635,10 @@ ${enquiry.requirements}
                                     <input
                                         value={enquiry.company}
                                         onChange={(event) =>
-                                            setEnquiry({
-                                                ...enquiry,
+                                            setEnquiry((previous) => ({
+                                                ...previous,
                                                 company: event.target.value,
-                                            })
+                                            }))
                                         }
                                         placeholder="Your company name"
                                         className="mt-2 h-12 w-full rounded border border-[#dfe5dc] px-4 font-normal outline-none focus:border-[#17623f]"
@@ -599,10 +652,10 @@ ${enquiry.requirements}
                                         type="tel"
                                         value={enquiry.phone}
                                         onChange={(event) =>
-                                            setEnquiry({
-                                                ...enquiry,
+                                            setEnquiry((previous) => ({
+                                                ...previous,
                                                 phone: event.target.value,
-                                            })
+                                            }))
                                         }
                                         placeholder="Your phone number"
                                         className="mt-2 h-12 w-full rounded border border-[#dfe5dc] px-4 font-normal outline-none focus:border-[#17623f]"
@@ -616,40 +669,30 @@ ${enquiry.requirements}
                                         type="email"
                                         value={enquiry.email}
                                         onChange={(event) =>
-                                            setEnquiry({
-                                                ...enquiry,
+                                            setEnquiry((previous) => ({
+                                                ...previous,
                                                 email: event.target.value,
-                                            })
+                                            }))
                                         }
                                         placeholder="Your email address"
                                         className="mt-2 h-12 w-full rounded border border-[#dfe5dc] px-4 font-normal outline-none focus:border-[#17623f]"
                                     />
                                 </label>
 
-                                {/* Size Field - Only for Packaging */}
-                                {(selectedProduct.sizes ?? []).length > 0 && (
-                                    <label className="text-sm font-semibold">
-                                        Required size / weight
-                                        <select
-                                            value={selectedSize}
-                                            onChange={(event) =>
-                                                setSelectedSize(event.target.value)
-                                            }
-                                            className="mt-2 h-12 w-full rounded border border-[#dfe5dc] bg-white px-4 font-normal outline-none focus:border-[#17623f]"
-                                        >
-                                            {(selectedProduct.sizes ?? []).map(
-                                                (size) => (
-                                                    <option
-                                                        key={size}
-                                                        value={size}
-                                                    >
-                                                        {size}
-                                                    </option>
-                                                )
-                                            )}
-                                        </select>
-                                    </label>
-                                )}
+                                <label className="text-sm font-semibold">
+                                    Required size / weight
+                                    <select
+                                        value={selectedSize}
+                                        onChange={(event) => setSelectedSize(event.target.value)}
+                                        className="mt-2 h-12 w-full rounded border border-[#dfe5dc] bg-white px-4 font-normal outline-none focus:border-[#17623f]"
+                                    >
+                                        {selectedProduct.sizes.map((size) => (
+                                            <option key={size} value={size}>
+                                                {size}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </label>
 
                                 <label className="text-sm font-semibold">
                                     Required quantity *
@@ -660,20 +703,18 @@ ${enquiry.requirements}
                                         value={enquiry.quantity}
                                         onChange={(event) => {
                                             const value = event.target.value;
-                                            setEnquiry({
-                                                ...enquiry,
+
+                                            setEnquiry((previous) => ({
+                                                ...previous,
                                                 quantity: value,
-                                            });
+                                            }));
 
                                             const parsed = Number(value);
-                                            if (parsed >= 1) {
-                                                setQuantity(parsed);
-                                            }
+                                            if (parsed >= 1) setQuantity(parsed);
                                         }}
                                         className="mt-2 h-12 w-full rounded border border-[#dfe5dc] px-4 font-normal outline-none focus:border-[#17623f]"
                                     />
                                 </label>
-
                             </div>
 
                             <label className="mt-6 block text-sm font-semibold">
@@ -683,10 +724,10 @@ ${enquiry.requirements}
                                     rows={5}
                                     value={enquiry.requirements}
                                     onChange={(event) =>
-                                        setEnquiry({
-                                            ...enquiry,
+                                        setEnquiry((previous) => ({
+                                            ...previous,
                                             requirements: event.target.value,
-                                        })
+                                        }))
                                     }
                                     placeholder="Tell us about your application, packaging and delivery requirements..."
                                     className="mt-2 w-full rounded border border-[#dfe5dc] p-4 font-normal outline-none focus:border-[#17623f]"
@@ -698,10 +739,10 @@ ${enquiry.requirements}
                                     type="checkbox"
                                     checked={enquiry.consent}
                                     onChange={(event) =>
-                                        setEnquiry({
-                                            ...enquiry,
+                                        setEnquiry((previous) => ({
+                                            ...previous,
                                             consent: event.target.checked,
-                                        })
+                                        }))
                                     }
                                     className="mt-1 h-4 w-4 accent-[#17623f]"
                                 />
@@ -736,9 +777,7 @@ ${enquiry.requirements}
                             <a href="#home" className="hover:text-[#17623f]">
                                 Home
                             </a>
-
                             <ChevronRight size={15} />
-
                             <span className="font-medium text-[#19382c]">
                                 Our Products
                             </span>
@@ -749,7 +788,6 @@ ${enquiry.requirements}
                     <section className="w-full bg-[#edf3ed]">
                         <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-10 lg:px-16 lg:pb-20 lg:pt-16">
                             <div className="max-w-[780px]">
-
                                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#dce8df] bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[2px] text-[#17623f]">
                                     <Leaf size={15} />
                                     Sustainable product collection
@@ -764,8 +802,7 @@ ${enquiry.requirements}
                                 </h2>
 
                                 <p className="mt-5 max-w-[650px] text-base leading-8 text-[#68756c] sm:text-lg">
-                                    Browse our product collection or speak with our team
-                                    about sustainable packaging and bulk requirements.
+                                    Browse our eco-friendly packaging products or speak with our team about sizes, specifications and bulk requirements.
                                 </p>
 
                                 <button
@@ -804,9 +841,7 @@ ${enquiry.requirements}
                                 <input
                                     type="search"
                                     value={search}
-                                    onChange={(event) =>
-                                        setSearch(event.target.value)
-                                    }
+                                    onChange={(event) => setSearch(event.target.value)}
                                     placeholder="Search products"
                                     className="h-12 w-full rounded border border-[#e3e8e2] bg-white pl-12 pr-4 text-sm outline-none focus:border-[#17623f] focus:ring-2 focus:ring-[#17623f]/10"
                                 />
@@ -822,20 +857,18 @@ ${enquiry.requirements}
 
                                 <div>
                                     <p className="mb-1 text-sm font-semibold">
-                                        Bright Panda · Connected catalogue
+                                        Svaas Bio Industries LLP · Product Catalogue
                                     </p>
 
                                     <p className="max-w-[680px] text-sm leading-7 text-[#68756c]">
-                                        Explore the listed products. For Svaas biodegradable
-                                        packaging enquiries, product specifications and bulk
-                                        requirements, contact our team.
+                                        Explore our eco-friendly packaging products. Contact our team for product specifications, custom requirements and bulk orders.
                                     </p>
                                 </div>
                             </div>
 
                             <button
                                 onClick={onOpenQuote}
-                                className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded bg-[#17623f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#10482e] sm:self-center"
+                                className="inline-flex shrink-0 items-center justify-center gap-2 rounded bg-[#17623f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#10482e] sm:self-center"
                             >
                                 Enquire about packaging
                                 <ArrowUpRight size={16} />
@@ -912,10 +945,7 @@ ${enquiry.requirements}
                             </div>
                         ) : (
                             <div className="rounded-lg border border-dashed border-[#dce4dc] bg-white py-16 text-center">
-                                <Search
-                                    size={30}
-                                    className="mx-auto mb-4 text-[#9aa79d]"
-                                />
+                                <Search size={30} className="mx-auto mb-4 text-[#9aa79d]" />
 
                                 <h3 className="text-lg font-semibold">
                                     No products found
@@ -941,8 +971,7 @@ ${enquiry.requirements}
                                 </h2>
 
                                 <p className="mt-4 max-w-[550px] text-sm leading-7 text-[#d4dfd4]">
-                                    Talk to our team about biodegradable packaging,
-                                    product sizes, specifications and bulk orders.
+                                    Talk to our team about biodegradable packaging, product sizes, specifications and bulk orders.
                                 </p>
                             </div>
 

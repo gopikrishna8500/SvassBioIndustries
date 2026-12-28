@@ -97,10 +97,10 @@ function Footer() {
             </a>
 
             <a
-              href="mailto:hello@svaasbioindustries.com"
+              href="mailto:srisvaasbioindustries@gmail.com"
               className="text-[13px] text-[#78817b] transition-colors hover:text-[#17623f]"
             >
-              Send an enquiry
+              srisvaasbioindustries@gmail.com
             </a>
 
             <a

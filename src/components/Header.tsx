@@ -41,11 +41,10 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
           </div>
 
           <a
-            href="#contact"
-            onClick={closeMenu}
+            href="mailto:srisvaasbioindustries@gmail.com"
             className="hidden items-center gap-1.5 text-[12px] transition-opacity hover:opacity-70 sm:flex"
           >
-            Partner with us
+            srisvaasbioindustries@gmail.com
             <ArrowUpRight size={14} />
           </a>
         </div>
@@ -83,11 +82,10 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative flex h-full items-center whitespace-nowrap text-[14px] font-normal transition-colors ${
-                  activeNav === item.label
+                className={`relative flex h-full items-center whitespace-nowrap text-[14px] font-normal transition-colors ${activeNav === item.label
                     ? 'text-[#164d37] after:absolute after:bottom-[24px] after:left-0 after:h-[2px] after:w-full after:bg-[#164d37]'
                     : 'text-[#4f5752] hover:text-[#164d37]'
-                }`}
+                  }`}
                 aria-current={
                   activeNav === item.label ? 'page' : undefined
                 }
@@ -142,11 +140,10 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`border-b border-[#f0f0ed] py-4 text-sm transition-colors ${
-                    activeNav === item.label
+                  className={`border-b border-[#f0f0ed] py-4 text-sm transition-colors ${activeNav === item.label
                       ? 'font-semibold text-[#17623f]'
                       : 'text-[#4f5752] hover:text-[#17623f]'
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </a>

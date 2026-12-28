@@ -365,9 +365,9 @@ function ContactPage({ onSubmitEnquiry }: ContactPageProps) {
 
         <a
           className="mt-8 inline-flex items-center gap-2 rounded bg-white px-7 py-3.5 text-sm font-semibold text-[#17623f] transition hover:bg-[#eaf1e9]"
-          href="mailto:hello@svaasbioindustries.com"
+          href="mailto:srisvaasbioindustries@gmail.com"
         >
-          Send us an email
+          srisvaasbioindustries@gmail.com
           <Mail size={16} />
         </a>
       </section>

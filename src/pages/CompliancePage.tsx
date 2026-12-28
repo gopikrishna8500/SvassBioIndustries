@@ -180,11 +180,18 @@ function CompliancePage({ onOpenQuote }: CompliancePageProps) {
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleDocumentClick(documentTitle)
-                        }
+
+                      <a
+                        href={`/compliance/${group.title === 'Authorization Documents'
+                            ? `authorization-page-${page}.jpg`
+                            : group.title === 'Factory Licence'
+                              ? `factory-licence-page-${page}.jpg`
+                              : group.title === 'Consent for Operation'
+                                ? `consent-page-${page}.jpg`
+                                : `udyam-page-${page}.jpg`
+                          }`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[#64776a] transition-colors hover:text-[#17623f]"
                       >
                         View / save
@@ -192,7 +199,8 @@ function CompliancePage({ onOpenQuote }: CompliancePageProps) {
                           size={16}
                           className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
-                      </button>
+                      </a>
+
 
                     </div>
                   );

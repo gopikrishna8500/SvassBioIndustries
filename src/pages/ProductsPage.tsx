@@ -53,11 +53,11 @@ interface EnquiryForm {
 const products: Product[] = [
     {
         id: 1,
-        name: 'Carry Bag (T-Shirt / W-Cut)',
+        name: 'Carry Bag ( W-Cut)',
         price: 150,
         collection: 'SVAAS BIO INDUSTRIES LLP',
         description:
-            'Eco-friendly W-Cut T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
+            'Eco-friendly W-Cut Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
         category: 'Packaging',
         image: '/images/svaas-carry-bag.png',
         sizes: [
@@ -189,6 +189,40 @@ const products: Product[] = [
                 { size: '19x21', microns: '40', loadCapacity: '3 Kg' },
                 { size: '29x39', microns: '45', loadCapacity: '8 Kg' },
                 { size: '30x50', microns: '55', loadCapacity: '12 Kg' },
+            ],
+        },
+        
+    },
+     {
+        id: 6,
+        name: 'Carry Bag (T-Shirt)',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
+        category: 'Packaging',
+        image: '/images/svaas-d-cut-carry-bag.png',
+        sizes: [
+            '8x10 Inch',
+            '10x12 Inch',
+            '11x14 Inch',
+            '13x16 Inch',
+            '16x20 Inch',
+            '17x23 Inch',
+            '20x24 Inch',
+            '24x30 Inch',
+        ],
+        specification: {
+            title: 'T-SHIRT SHAPE CARRY BAGS',
+            items: [
+                { size: '8x10', microns: '40', loadCapacity: '500 Gms' },
+                { size: '10x12', microns: '40', loadCapacity: '1 Kg' },
+                { size: '11x14', microns: '40', loadCapacity: '2 Kg' },
+                { size: '13x16', microns: '40', loadCapacity: '3 Kg' },
+                { size: '16x20', microns: '50', loadCapacity: '5 Kg' },
+                { size: '17x23', microns: '50', loadCapacity: '7 Kg' },
+                { size: '20x24', microns: '50', loadCapacity: '10 Kg' },
+                { size: '24x30', microns: '50', loadCapacity: '15 Kg' },
             ],
         },
     },

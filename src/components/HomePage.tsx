@@ -97,11 +97,11 @@ const productBenefits = [
 const products = [
     {
         id: 1,
-        name: 'Carry Bag (T-Shirt / W-Cut)',
+        name: 'Carry Bag ( W-Cut)',
         price: 150,
         collection: 'SVAAS BIO INDUSTRIES LLP',
         description:
-            'Eco-friendly W-Cut T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
+            'Eco-friendly W-Cut  Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
         category: 'Packaging',
         image: '/images/svaas-carry-bag.png',
     },
@@ -144,6 +144,16 @@ const products = [
             'Durable garbage bags available in different sizes and micron thicknesses for waste collection and disposal in homes, offices and commercial spaces.',
         category: 'Packaging',
         image: '/images/svaas-garbage-bags.png',
+    },
+     {
+        id: 6,
+        name: 'Carry Bag (T-Shirt)',
+        price: 150,
+        collection: 'SVAAS BIO INDUSTRIES LLP',
+        description:
+            'Eco-friendly T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
+        category: 'Packaging',
+        image: '/images/svaas-d-cut-carry-bag.png',
     },
 ];
 

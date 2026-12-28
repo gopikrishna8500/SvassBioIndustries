@@ -6,7 +6,7 @@ import {
   MessageCircle,
   X,
 } from 'lucide-react';
-
+import AdminPage from '@/pages/AdminPage';
 import Header from '@/components/Header';
 import HomePage from '@/components/HomePage';
 import Footer from '@/components/Footer';
@@ -81,7 +81,9 @@ function App() {
   ): Promise<void> => {
     await submitContactEnquiry(enquiry);
   };
-
+ if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+    return <AdminPage />;
+  }
   return (
     <div className="site-shell">
       <Header

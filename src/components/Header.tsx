@@ -6,6 +6,7 @@ import {
   Menu,
   ShoppingBag,
   X,
+  LockKeyhole,
 } from 'lucide-react';
 
 const logoUrl = '/images/svaas-logo.png';
@@ -30,11 +31,9 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
 
   return (
     <div className="relative z-50 w-full bg-white">
-
       {/* Announcement bar */}
       <div className="h-[34px] w-full bg-[#123f2e] text-white">
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center justify-end px-5 sm:px-10">
-
           <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-[12px]">
             <Leaf size={14} strokeWidth={1.8} />
             <span>Small choices. A greener tomorrow.</span>
@@ -53,7 +52,6 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
       {/* Main Header */}
       <header className="relative h-[96px] w-full border-b border-[#eeeeea] bg-white">
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 sm:px-10">
-
           {/* Logo + Company Name */}
           <a
             href="#home"
@@ -82,10 +80,11 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative flex h-full items-center whitespace-nowrap text-[14px] font-normal transition-colors ${activeNav === item.label
+                className={`relative flex h-full items-center whitespace-nowrap text-[14px] font-normal transition-colors ${
+                  activeNav === item.label
                     ? 'text-[#164d37] after:absolute after:bottom-[24px] after:left-0 after:h-[2px] after:w-full after:bg-[#164d37]'
                     : 'text-[#4f5752] hover:text-[#164d37]'
-                  }`}
+                }`}
                 aria-current={
                   activeNav === item.label ? 'page' : undefined
                 }
@@ -96,8 +95,7 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex shrink-0 items-center gap-3 sm:gap-7">
-
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href="#products"
               onClick={closeMenu}
@@ -107,12 +105,23 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
               <ShoppingBag size={21} strokeWidth={1.7} />
             </a>
 
+            {/* Admin Login */}
+            <a
+              href="/admin"
+              onClick={closeMenu}
+              className="hidden h-[42px] items-center justify-center gap-2 rounded-[5px] border border-[#17623f] px-3 text-[13px] font-semibold text-[#17623f] transition-colors hover:bg-[#17623f] hover:text-white md:flex"
+            >
+              <LockKeyhole size={15} />
+              Admin Login
+            </a>
+
+            {/* Get a Quote */}
             <button
               onClick={() => {
                 closeMenu();
                 onOpenQuote();
               }}
-              className="hidden h-[46px] min-w-[144px] items-center justify-center gap-3 rounded-[5px] bg-[#17623f] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#10482e] sm:flex"
+              className="hidden h-[46px] min-w-[125px] items-center justify-center gap-2 rounded-[5px] bg-[#17623f] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#10482e] sm:flex"
             >
               Get a Quote
               <ArrowUpRight size={16} />
@@ -140,21 +149,32 @@ function Header({ activeNav, onOpenQuote }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`border-b border-[#f0f0ed] py-4 text-sm transition-colors ${activeNav === item.label
+                  className={`border-b border-[#f0f0ed] py-4 text-sm transition-colors ${
+                    activeNav === item.label
                       ? 'font-semibold text-[#17623f]'
                       : 'text-[#4f5752] hover:text-[#17623f]'
-                    }`}
+                  }`}
                 >
                   {item.label}
                 </a>
               ))}
+
+              {/* Mobile Admin Login */}
+              <a
+                href="/admin"
+                onClick={closeMenu}
+                className="mt-4 flex h-11 items-center justify-center gap-2 rounded border border-[#17623f] text-sm font-semibold text-[#17623f] transition-colors hover:bg-[#17623f] hover:text-white"
+              >
+                <LockKeyhole size={16} />
+                Admin Login
+              </a>
 
               <button
                 onClick={() => {
                   closeMenu();
                   onOpenQuote();
                 }}
-                className="mt-4 flex h-11 items-center justify-center gap-2 rounded bg-[#17623f] text-sm font-semibold text-white"
+                className="mt-3 flex h-11 items-center justify-center gap-2 rounded bg-[#17623f] text-sm font-semibold text-white"
               >
                 Get a Quote
                 <ArrowUpRight size={16} />

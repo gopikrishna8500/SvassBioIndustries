@@ -111,78 +111,60 @@ const productBenefits = [
   },
 ];
 
+
 const products = [
   {
     id: 1,
-    name: 'Grocery Bag',
+    name: 'Carry Bag (T-Shirt / W-Cut)',
     price: 150,
     collection: 'SVAAS BIO INDUSTRIES LLP',
     description:
-      'Eco-friendly biodegradable grocery bags for everyday shopping and sustainable packaging requirements.',
-    category: 'Packaging',
-    image: '/images/svaas-grocery-bag.png',
-  },
-  {
-    id: 2,
-    name: 'Carry Bag (T-Shirt Bag) Eco Friendly',
-    price: 150,
-    collection: 'SVAAS BIO INDUSTRIES LLP',
-    description:
-      'Biodegradable and compostable T-shirt carry bags with Svaas eco-friendly branding.',
+      'Eco-friendly W-Cut T-Shirt Carry Bags made from sustainable materials. Available in different sizes, micron thicknesses and load capacities for shopping, retail packaging and everyday use.',
     category: 'Packaging',
     image: '/images/svaas-carry-bag.png',
   },
   {
-    id: 3,
-    name: 'Sandstone Terrazzo Flex Vinyl Sheet',
-    price: 52,
+    id: 2,
+    name: 'Carry Bag (D-Cut Shape)',
+    price: 150,
     collection: 'SVAAS BIO INDUSTRIES LLP',
     description:
-      'Sandstone terrazzo-inspired flexible vinyl flooring with a natural stone appearance.',
-    category: 'Flooring',
-    image: '/images/svaas-sandstone-terrazzo-vinyl.png',
+      'Eco-friendly D-Cut Shape Carry Bags designed for retail shopping, packaging and everyday carrying needs. Available in multiple sizes, micron thicknesses and load capacities.',
+    category: 'Packaging',
+    image: '/images/svaas-d-cut-carry-bag.png',
+  },
+  {
+    id: 3,
+    name: 'Pouches',
+    price: 150,
+    collection: 'SVAAS BIO INDUSTRIES LLP',
+    description:
+      'Eco-friendly packaging pouches available in multiple sizes and thicknesses, suitable for packaging and everyday product requirements.',
+    category: 'Packaging',
+    image: '/images/svaas-pouches.png',
   },
   {
     id: 4,
-    name: 'Charcoal Basalt Matte LVT',
-    price: 79,
+    name: 'Grocery Bags',
+    price: 150,
     collection: 'SVAAS BIO INDUSTRIES LLP',
     description:
-      'Modern charcoal basalt-inspired matte luxury vinyl tile.',
-    category: 'Flooring',
-    image: '/images/svaas-charcoal-basalt-lvt.png',
+      'Eco-friendly Grocery Bags made from sustainable materials. Designed for strength and convenience, with multiple sizes and load capacities for groceries, fruits, vegetables and daily essentials.',
+    category: 'Packaging',
+    image: '/images/svaas-grocery-bag.png',
   },
   {
     id: 5,
-    name: 'Honey Natural Grain Oak Plank',
-    price: 58,
+    name: 'Garbage Bags',
+    price: 150,
     collection: 'SVAAS BIO INDUSTRIES LLP',
     description:
-      'Natural honey oak grain-inspired plank flooring.',
-    category: 'Flooring',
-    image: '/images/svaas-honey-oak-plank.png',
-  },
-  {
-    id: 6,
-    name: 'Calacatta Gold Waterproof SPC Tile',
-    price: 89,
-    collection: 'SVAAS BIO INDUSTRIES LLP',
-    description:
-      'Elegant Calacatta gold-inspired waterproof SPC flooring.',
-    category: 'Flooring',
-    image: '/images/svaas-calacatta-gold-spc.png',
-  },
-  {
-    id: 7,
-    name: 'Raw Industrial Concrete Vinyl Tile',
-    price: 62,
-    collection: 'SVAAS BIO INDUSTRIES LLP',
-    description:
-      'Industrial concrete-inspired vinyl flooring tile.',
-    category: 'Flooring',
-    image: '/images/svaas-raw-industrial-concrete.png',
+      'Durable garbage bags available in different sizes and micron thicknesses for waste collection and disposal in homes, offices and commercial spaces.',
+    category: 'Packaging',
+    image: '/images/svaas-garbage-bags.png',
   },
 ];
+
 
 const productCategories = [
   {
@@ -623,8 +605,9 @@ function App() {
                 <p className="eyebrow">Our product range</p>
                 <h2>Explore Our Products</h2>
                 <p>
-                  Discover our biodegradable packaging products and premium
-                  flooring collections. Quality solutions designed for your needs.
+                 Discover our complete range of eco-friendly biodegradable
+packaging products. Sustainable, durable and quality solutions
+designed for your everyday business needs.
                 </p>
               </div>
 
